@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Breeze — Simple Demo Site</title>
+  <meta name="description" content="Breeze — a small modern demo website with responsive layout, dark mode, and interactive elements." />
+  <style>
+    /* Reset + base */
+    :root{
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --glass: rgba(255,255,255,0.6);
+      --radius: 14px;
+    }
+    [data-theme="dark"]{
+      --bg: #0b1220;
+      --card: #071024;
+      --text: #e6f0ff;
+      --muted: #9aa9c7;
+      --accent: #60a5fa;
+      --glass: rgba(255,255,255,0.03);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:linear-gradient(180deg, var(--bg), var(--bg));
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:32px;
+    }
+
+    .container{
+      max-width:1100px;
+      margin:0 auto;
+      padding:0 20px;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:28px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      text-decoration:none;
+      color:inherit;
+    }
+    .logo{
+      width:46px;height:46px;border-radius:10px;
+      background:linear-gradient(135deg,var(--accent), #7c3aed);
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:700;
+      box-shadow:0 6px 18px rgba(37,99,235,0.12);
+    }
+    nav{display:flex; gap:14px; align-items:center;}
+    nav a{color:var(--muted); text-decoration:none; font-weight:600; padding:8px;border-radius:8px}
+    nav a:hover{color:var(--text); background:var(--glass)}
+
+    /* Hero */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:28px;
+      align-items:center;
+      margin-bottom:36px;
+    }
+    .hero-card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:28px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.06);
+      backdrop-filter: blur(6px);
+    }
+    h1{font-size:28px;margin:0 0 10px}
+    p.lead{color:var(--muted); margin:0 0 18px}
+
+    .cta-row{display:flex; gap:12px; align-items:center}
+    .btn{
+      padding:10px 16px;border-radius:10px;border:0;font-weight:700;cursor:pointer;
+      background:var(--accent); color:white;
+      box-shadow: 0 6px 18px rgba(37,99,235,0.12);
+    }
+    .btn.secondary{
+      background:transparent;color:var(--text);border:1px solid rgba(0,0,0,0.06)
+    }
+
+    /* small features panel */
+    .feature-grid{
+      display:grid;
+      grid-template-columns: repeat(2,1fr);
+      gap:12px;
+      margin-top:14px;
+    }
+    .feature{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      border-radius:10px;padding:10px;display:flex;gap:10px;align-items:center;
+      border:1px solid rgba(0,0,0,0.04);
+    }
+    .feature .icon{
+      width:44px;height:44px;border-radius:8px;background:var(--glass);display:flex;align-items:center;justify-content:center;font-weight:700;
+    }
+    .feature h4{margin:0;font-size:14px}
+    .feature p{margin:0;color:var(--muted);font-size:13px;}
+
+    /* right column sample preview */
+    .preview{
+      border-radius:14px;padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      border:1px solid rgba(0,0,0,0.04);
+      height:100%;
+      display:flex;flex-direction:column;gap:12px;justify-content:center;align-items:center;
+    }
+    .mock{
+      width:100%;height:260px;border-radius:10px;background:linear-gradient(180deg,#e6eefc,#ffffff);display:flex;align-items:center;justify-content:center;color:#123;
+      font-weight:700;box-shadow: 0 6px 20px rgba(2,6,23,0.05);
+    }
+
+    /* sections */
+    section{margin-bottom:36px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);padding:18px;border-radius:12px;border:1px solid rgba(0,0,0,0.04);box-shadow:0 8px 22px rgba(2,6,23,0.04)}
+
+    .price{
+      text-align:center;padding:22px;border-radius:12px;
+    }
+    .price h3{margin:0 0 8px}
+    .price .amount{font-size:22px;margin-bottom:10px;font-weight:800}
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,#dbeafe,#bfdbfe);font-weight:700;margin-bottom:10px}
+
+    /* testimonials */
+    .testimonial{display:flex;gap:12px;align-items:flex-start}
+    .avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#f97316,#fb7185);display:flex;align-items:center;justify-content:center;color:white;font-weight:800}
+    .quote{color:var(--muted);font-size:14px}
+
+    /* contact form */
+    form{display:grid;gap:10px}
+    label{font-size:13px;color:var(--muted)}
+    input,textarea,select{
+      padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);font-size:14px;background:transparent;color:var(--text);
+    }
+    textarea{min-height:110px;resize:vertical}
+    .hint{font-size:13px;color:var(--muted)}
+
+    footer{color:var(--muted);font-size:13px;text-align:center;margin-top:28px}
+
+    /* responsiveness */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr; padding-bottom:6px}
+      .grid-3{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:640px){
+      nav{display:none}
+      .grid-3{grid-template-columns:1fr}
+      body{padding:18px}
+    }
+
+    /* small micro-interactions */
+    .fade-in{animation:fadeIn .6s ease both}
+    @keyframes fadeIn {from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none}}
+    .pill{padding:6px 10px;border-radius:999px;background:linear-gradient(90deg, rgba(0,0,0,0.03), transparent);display:inline-block;}
+    .muted-link{color:var(--muted);font-weight:600;text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="container" id="app">
+    <header>
+      <a class="brand" href="#" aria-label="Breeze homepage">
+        <div class="logo">Bz</div>
+        <div>
+          <div style="font-weight:800">Breeze</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">A clean demo site</div>
+        </div>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+        <button id="themeToggle" class="pill" aria-pressed="false" title="Toggle dark mode">🌙</button>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <main class="hero">
+      <section class="hero-card fade-in" aria-labelledby="hero-title">
+        <h1 id="hero-title">Beautiful, fast, and tiny websites — made simple.</h1>
+        <p class="lead">Breeze is a minimal demo template to help you prototype landing pages, marketing microsites, or small personal projects.</p>
+
+        <div class="cta-row">
+          <button class="btn" id="getStarted">Get started — it's free</button>
+          <a class="btn secondary" href="#features">See features</a>
+        </div>
+
+        <div class="feature-grid" aria-hidden="false" style="margin-top:18px">
+          <div class="feature">
+            <div class="icon">⚡</div>
+            <div>
+              <h4>Blazing fast</h4>
+              <p>Optimized for small payloads and smooth interactions.</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="icon">🎨</div>
+            <div>
+              <h4>Clean design</h4>
+              <p>A minimal aesthetic that focuses on content.</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="icon">🔒</div>
+            <div>
+              <h4>Privacy first</h4>
+              <p>No trackers — you control the data.</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="icon">🧩</div>
+            <div>
+              <h4>Modular</h4>
+              <p>Drop-in components you can reuse.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="preview fade-in" aria-label="Live preview">
+        <div style="text-align:left;width:100%">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <div class="pill">Preview</div>
+            <div class="muted-link" id="clock">--:--</div>
+          </div>
+        </div>
+
+        <div class="mock" role="img" aria-label="Mock preview area">
+          Breeze Mock UI
+        </div>
+
+        <div style="width:100%;display:flex;justify-content:space-between;gap:10px">
+          <div style="flex:1" class="card">
+            <div style="font-size:13px;color:var(--muted)">Active users</div>
+            <div style="font-weight:800;font-size:20px">1,258</div>
+          </div>
+          <div style="flex:1" class="card">
+            <div style="font-size:13px;color:var(--muted)">Satisfaction</div>
+            <div style="font-weight:800;font-size:20px">98%</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- FEATURES -->
+    <section id="features">
+      <h2 style="margin-bottom:8px">Features</h2>
+      <p class="hint" style="margin-top:0;margin-bottom:16px">Everything you need for a small, performant website — no build step required.</p>
+
+      <div class="grid-3">
+        <div class="card fade-in">
+          <h3>SEO-ready</h3>
+          <p class="hint">Semantic markup and metadata to help search engines index your site.</p>
+        </div>
+
+        <div class="card fade-in">
+          <h3>Responsive</h3>
+          <p class="hint">Looks great on phones, tablets, and desktops.</p>
+        </div>
+
+        <div class="card fade-in">
+          <h3>Easy to customize</h3>
+          <p class="hint">All styles live in the single HTML file for quick edits.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <h2>Pricing</h2>
+      <p class="hint" style="margin-bottom:12px">Simple pricing — try it out and upgrade if you need more.</p>
+
+      <div class="grid-3">
+        <div class="card price fade-in">
+          <div class="badge">Start</div>
+          <h3>Free</h3>
+          <div class="amount">₹0<span style="font-size:12px;font-weight:600">/mo</span></div>
+          <p class="hint">For personal projects and experimentation.</p>
+          <div style="margin-top:12px"><button class="btn">Choose</button></div>
+        </div>
+
+        <div class="card price fade-in">
+          <div class="badge">Growth</div>
+          <h3>Pro</h3>
+          <div class="amount">₹499<span style="font-size:12px;font-weight:600">/mo</span></div>
+          <p class="hint">Advanced features and priority support.</p>
+          <div style="margin-top:12px"><button class="btn">Choose</button></div>
+        </div>
+
+        <div class="card price fade-in" aria-label="Enterprise plan">
+          <div class="badge">Team</div>
+          <h3>Team</h3>
+          <div class="amount">Custom</div>
+          <p class="hint">Contact us for tailored plans.</p>
+          <div style="margin-top:12px"><button class="btn">Contact</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+      <h2>What people say</h2>
+      <div style="display:flex;gap:12px;flex-direction:column;margin-top:12px">
+        <div class="card testimonial fade-in">
+          <div class="avatar">SB</div>
+          <div>
+            <div style="font-weight:700">Sam B.</div>
+            <div class="quote">"I used Breeze to prototype a landing page in under an hour — clean, fast and simple."</div>
+          </div>
+        </div>
+
+        <div class="card testimonial fade-in">
+          <div class="avatar">MK</div>
+          <div>
+            <div style="font-weight:700">Maya K.</div>
+            <div class="quote">"Perfect for getting a polished prototype without a complex toolchain."</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <p class="hint">Fill the form and we'll get back to you. (Demo form — no server)</p>
+
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:12px">
+        <div class="card fade-in">
+          <form id="contactForm" novalidate>
+            <div>
+              <label for="name">Full name</label>
+              <input id="name" name="name" type="text" placeholder="Your name" required minlength="2" />
+            </div>
+
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required />
+            </div>
+
+            <div>
+              <label for="topic">Topic</label>
+              <select id="topic" name="topic">
+                <option>General</option>
+                <option>Pricing</option>
+                <option>Partnership</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Tell us what you need" required minlength="8"></textarea>
+            </div>
+
+            <div style="display:flex;gap:10px;align-items:center;margin-top:6px">
+              <button class="btn" type="submit">Send message</button>
+              <div id="formStatus" class="hint" aria-live="polite"></div>
+            </div>
+          </form>
+        </div>
+
+        <aside class="card fade-in">
+          <h4>Contact details</h4>
+          <p class="hint">Email: hello@breeze.example</p>
+          <p class="hint">Phone: +91 98765 43210</p>
+
+          <hr style="margin:12px 0;border:none;border-top:1px solid rgba(0,0,0,0.04)">
+
+          <h4>Quick tips</h4>
+          <ul style="margin:8px 0 0 18px;color:var(--muted)">
+            <li>Try Dark Mode (top right)</li>
+            <li>Click Get started to see a little animation</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Breeze — Demo site. Built with ❤️.
+    </footer>
+  </div>
+
+  <script>
+    // Small interactive behavior
+    (function(){
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const yearEl = document.getElementById('year');
+      const clock = document.getElementById('clock');
+      const getStarted = document.getElementById('getStarted');
+
+      // Set year dynamically
+      yearEl.textContent = new Date().getFullYear();
+
+      // Theme: persist using localStorage
+      function setTheme(t) {
+        if (t === 'dark') {
+          document.documentElement.setAttribute('data-theme','dark');
+          themeToggle.textContent = '☀️';
+          themeToggle.setAttribute('aria-pressed','true');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+          themeToggle.textContent = '🌙';
+          themeToggle.setAttribute('aria-pressed','false');
+        }
+        try{ localStorage.setItem('breeze-theme',t) }catch(e){}
+      }
+      const saved = (localStorage.getItem('breeze-theme') || 'light');
+      setTheme(saved);
+
+      themeToggle.addEventListener('click', () => {
+        const now = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        setTheme(now);
+      });
+
+      // Clock update in preview
+      function updateClock() {
+        const d = new Date();
+        const hh = String(d.getHours()).padStart(2,'0');
+        const mm = String(d.getMinutes()).padStart(2,'0');
+        clock.textContent = hh + ':' + mm;
+      }
+      updateClock();
+      setInterval(updateClock, 30_000);
+
+      // Contact form — client-side "send" simulation
+      const form = document.getElementById('contactForm');
+      const status = document.getElementById('formStatus');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        status.textContent = '';
+        const validity = form.reportValidity && form.reportValidity();
+        // Basic manual validation for older browsers
+        const name = form.name.value.trim();
+        const email = form.email.value.trim();
+        const message = form.message.value.trim();
+        if (!name || name.length < 2) { status.textContent = 'Please enter a valid name.'; return; }
+        if (!email || !/^\S+@\S+\.\S+$/.test(email)) { status.textContent = 'Please enter a valid email.'; return; }
+        if (!message || message.length < 8) { status.textContent = 'Message is too short.'; return; }
+
+        // Simulate send
+        const btn = form.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        btn.textContent = 'Sending...';
+        setTimeout(()=> {
+          btn.disabled = false;
+          btn.textContent = 'Send message';
+          status.textContent = 'Thanks! Your message is received (demo).';
+          form.reset();
+        }, 1100);
+      });
+
+      // "Get started" micro animation
+      getStarted.addEventListener('click', () => {
+        const mock = document.querySelector('.mock');
+        mock.animate([
+          { transform: 'scale(1)', boxShadow: '0 6px 20px rgba(2,6,23,0.05)' },
+          { transform: 'scale(0.98)', boxShadow: '0 18px 40px rgba(2,6,23,0.08)' },
+          { transform: 'scale(1)', boxShadow: '0 6px 20px rgba(2,6,23,0.05)' }
+        ], {duration:500, easing:'cubic-bezier(.2,.9,.3,1)'});
+      });
+
+      // Small accessibility: focus outline visible on keyboard nav
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Tab') document.body.classList.add('show-focus');
+      });
+    })();
+  </script>
+</body>
+</html>
